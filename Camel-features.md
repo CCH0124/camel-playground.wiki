@@ -23,8 +23,20 @@ Java beans (or Plain Old Java Objects, POJOs) 在 Camel 中被視為重要的物
 
 
 ## Easy configuration
+
+為了直接在路由中設定端點，Camel 使用簡單直覺的 URI 設定。
+```java
+ from("file:data/inbox?recursive=true&include=.*txt$")...
+```
+
 ## Automatic type converters
+Camel 有內建的類型轉換器機制，附帶了多個轉換器。這樣不再需要配置類型轉換器規則來從 byte 陣列轉換為字串。如果需要轉換為 Camel 不支援的類型，可以建立自己的類型轉換器。
+
 ## Lightweight core ideal for microservices
+
+Camel 的核心可以被認為是輕量級的，整個函示大小約為 4.9 MB，並且只有 1.3 MB 的運行時依賴項。這使得 Camel 可以輕鬆嵌入或部署在任何地方。例如 Spring application、Kubernetes。
+
 ## Cloud ready
+
 ## Test kit
 ## Vibrant community 
