@@ -1,0 +1,30 @@
+## Routing and mediation engine
+
+Camel 的核心功能是它的路由(Routing )和中介引擎(mediation engine)。路由引擎根據路由的配置選擇性轉發訊息。在 Camel 的例子中，路由是 `enterprise integration patterns` 和 `Domain-specific language` (DSL) 的組合來配置的。
+
+## Extensive component library
+
+Camel 提供很多個組件整合。這些組件使 Camel 能夠透過傳輸進行連接、使用 API 並理解資料格式。
+
+## Enterprise integration patterns (EIPs)
+Enterprise integration patterns（EIP） 不僅因為它們為給定問題提供了經過驗證的解決方案，而且還因為它們有助於定義和傳達問題本身。模式具有已知的流程定義，這使得溝通問題變得更加容易。 Camel 很大程度上是基於 EIP。Enterprise integration patterns 中所描述的模式和 Camel DSL 之間幾乎存在一對一的關係。
+
+## Domain-specific language (DSL)
+DSL 的目的是讓開發人員專注於整合問題而不是工具—程式語言。
+
+## Payload-agnostic router
+Camel 可以路由任何類型的有效負載，並不局限於 XML 等標準化格式有效負載。這種彈性表示著不必將有效負載轉換為規範格式以方便路由。
+
+## Modular and pluggable architecture
+Camel 具有模組化架構，允許將任何組件載入到 Camel 中，無論該組件是隨 Camel 一起提供的、來自第三方的還是自己客製化的。
+
+## Plain Old Java Object (POJO) model
+Java beans (or Plain Old Java Objects, POJOs) 在 Camel 中被視為重要的物件。Camel 致力於在整合專案中隨時隨地使用 bean。在許多地方，可以使用自己的自訂程式碼擴充 Camel 的內建功能。
+
+
+## Easy configuration
+## Automatic type converters
+## Lightweight core ideal for microservices
+## Cloud ready
+## Test kit
+## Vibrant community 
