@@ -37,6 +37,18 @@ Camel 有內建的類型轉換器機制，附帶了多個轉換器。這樣不�
 Camel 的核心可以被認為是輕量級的，整個函示大小約為 4.9 MB，並且只有 1.3 MB 的運行時依賴項。這使得 Camel 可以輕鬆嵌入或部署在任何地方。例如 Spring application、Kubernetes。
 
 ## Cloud ready
+除了 Camel 是雲端原生之外，Camel 還提供了許多用於與 SaaS 供應商連接的元件。
+
+- Amazon DynamoDB, EC2, Kinesis, SimpleDB, SES, SNS, SQS, SWF, and S3
+- Braintree (PayPal, Apple, Android Pay, and so on)
+- Dropbox
+- Facebook
+- GitHub
+- Google Big Query, Calendar, Drive, Mail, and Pub Sub
+- HipChat
+- LinkedIn 
+- etc.
 
 ## Test kit
+
 ## Vibrant community 
