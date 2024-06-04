@@ -61,7 +61,7 @@ Camel 有一個活躍的社群。
 
 Camel 使用兩種抽象來建模訊息，
 
-### Message
+### [Message](https://camel.apache.org/components/4.4.x/eips/message.html)
 
 包含 Camel 中傳輸和路由資料的基本實體。
 
@@ -74,8 +74,26 @@ Camel 使用兩種抽象來建模訊息，
   - Message 的唯一 ID
 - timestamp
 
-[camel | message](https://camel.apache.org/components/4.4.x/eips/message.html)
+### [Exchange](https://camel.apache.org/manual/exchange.html)
 
-### Exchange
+- 用於訊息交換 Camel 的訊息。這種訊息交換有一條輸入訊息，以及一則作為回覆的輸出訊息
+- Exchange 是路由期間 Message 的容器
+- Exchange 也為系統之間各種類型的交互提供支持，也稱為 message exchange patterns (MEP)
+  - MEP 用於區分單向和請求/回應訊息傳遞格式 
 
-用於訊息交換 Camel 的訊息。這種訊息交換有一條輸入訊息，以及一則作為回覆的輸出訊息。Exchange 是路由期間 Message 的容器。
+Exchange 模式屬性有以下：
+- InOnly 單向訊息，也稱為事件訊息[Event Message](https://camel.apache.org/components/4.4.x/eips/event-message.html)。例如，JMS 訊息傳遞通常是單向訊息傳遞。
+- InOut 請求/回應訊息[Request and Reply](https://camel.apache.org/components/4.4.x/eips/requestReply-eip.html)。例如，基於 HTTP 的傳輸。
+
+在路由的整個生命週期中，Exchange 是相同的，但 Message 可能會發生變化，例如，訊息格式轉換。
+
+## Camel architecture
+
+![image](https://github.com/CCH0124/camel-example/assets/17800738/eb95d346-786c-4922-9aa0-634f48e3dbc3)
+從高層次來看，Camel 由 routes、processors 和 component 組成。所有這些都包含在 CamelContext 中。
+
+- Routing engine 作為指示訊息路由到何處的規範
+- processors 用於在路由期間轉換和操作訊息以及實現所有 EIP，這些 EIP 在 DSL 中具有相應的名稱
+- component 是 Camel 中的擴展點，用於添加與其他系統的連接。
+
+
