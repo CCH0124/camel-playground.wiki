@@ -56,3 +56,26 @@ Camel 提供了一個測試套件，可以更輕鬆測試 Camel 應用程式。�
 ## Vibrant community 
 
 Camel 有一個活躍的社群。
+
+## Message Model
+
+Camel 使用兩種抽象來建模訊息，
+
+### Message
+
+包含 Camel 中傳輸和路由資料的基本實體。
+
+![](https://camel.apache.org/components/4.4.x/eips/_images/eip/MessageSolution.gif)
+
+其中 Message 包含
+- Body
+- headers
+- messageId
+  - Message 的唯一 ID
+- timestamp
+
+[camel | message](https://camel.apache.org/components/4.4.x/eips/message.html)
+
+### Exchange
+
+用於訊息交換 Camel 的訊息。這種訊息交換有一條輸入訊息，以及一則作為回覆的輸出訊息。
