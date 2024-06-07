@@ -73,3 +73,7 @@ processor 是 Camel 的核心概念，代表能夠使用、建立或修改傳入
 下圖顯示了處理器之間的流程。在路由過程中，`exchange` 從一個 processor 流向另一個 processor；因此，可以將路由視為具有專用 processor 作為節點的圖，以及將一個 processor 的輸出連接到另一個 processor 輸入的線，processor 可以是 EIP 的實作、特定元件的生產者或自己的自訂建立。
 
 ![](https://camel.apache.org/manual/_images/images/message_flow_in_route.png)
+
+在每個處理器步驟中，上一個步驟的輸出 (out) 訊息是下一個步驟的輸入 (in) 訊息。在許多情況下，processor 不會設定 out 訊息，因此在這種情況下，in 訊息將被重複使用。交換模式 (exchange pattern) 決定了路由結束後是否需要向路由的呼叫者發送回應。如果交換模式 (MEP) 為 InOnly，則不會發送回覆訊息；如果是 InOut，Camel 將取得最後一個步驟的輸出訊息並將其傳回。
+
+## COMPONENT
