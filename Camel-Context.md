@@ -42,3 +42,34 @@ Camel 中的每條 Route 都有一個唯一的識別碼，可以用來記錄、�
  from("jms:queue:B").to("jms:queue:D");
  from("jms:queue:C").to("jms:queue:D");
 ```
+
+## DOMAIN SPECIFIC LANGUAGE (DSL)
+
+Camel 定義了 DSL 是為了將 processors 和 endpoints 連接在一起以形成路由。下面是一個範例：
+
+```java
+from("file:data/inbox")
+    .filter().xpath("/order[not(@test)]")
+        .to("jms:queue:order");
+```
+這邊定義一個使用來自檔案端點的檔案的路由，然後訊息被路由到 `filter()` EIP，過濾器將使用 `XPath` 來測試訊息是否不是測試訂單。如果訊息不是測試訂單，則會將其轉發到 JMS 端點，否則訊息將被丟棄。
+
+YAML
+```yaml
+- from:
+    uri: "file:data/inbox"
+    steps:
+      - filter:
+          xpath: "/order[not(@test)]"
+          steps:
+            - to: "jms:queue:order"
+
+```
+
+## PROCESSORS
+
+processor 是 Camel 的核心概念，代表能夠使用、建立或修改傳入 `exchange` 的節點。
+
+下圖顯示了處理器之間的流程。在路由過程中，`exchange` 從一個 processor 流向另一個 processor；因此，可以將路由視為具有專用 processor 作為節點的圖，以及將一個 processor 的輸出連接到另一個 processor 輸入的線，processor 可以是 EIP 的實作、特定元件的生產者或自己的自訂建立。
+
+![](https://camel.apache.org/manual/_images/images/message_flow_in_route.png)
