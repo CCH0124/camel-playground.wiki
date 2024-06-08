@@ -20,7 +20,7 @@ CamelContext 提供對許多有用服務的存取，其中最值得注意的是 
 
 它完成了所有繁重的工作，確保訊息正確路由。其在幕後工作。
 
-## ROUTES
+## ROUTES(路由)
 
 定義路由最簡單的方法是作為處理器鏈。在訊息傳遞應用程式中使用路由器的原因有很多。透過將客戶端與伺服器、生產者與消費者解耦，路由可以執行以下操作：
 
@@ -66,7 +66,7 @@ YAML
 
 ```
 
-## PROCESSORS
+## PROCESSORS(處理器)
 
 processor 是 Camel 的核心概念，代表能夠使用、建立或修改傳入 `exchange` 的節點。
 
@@ -76,4 +76,47 @@ processor 是 Camel 的核心概念，代表能夠使用、建立或修改傳入
 
 在每個處理器步驟中，上一個步驟的輸出 (out) 訊息是下一個步驟的輸入 (in) 訊息。在許多情況下，processor 不會設定 out 訊息，因此在這種情況下，in 訊息將被重複使用。交換模式 (exchange pattern) 決定了路由結束後是否需要向路由的呼叫者發送回應。如果交換模式 (MEP) 為 InOnly，則不會發送回覆訊息；如果是 InOut，Camel 將取得最後一個步驟的輸出訊息並將其傳回。
 
-## COMPONENT
+## COMPONENT(組件)
+
+Component 是 Camel 中的主要擴展點。從程式設計的角度來看，Component 相當簡單，它們與 URI 中使用的名稱相關聯，並且充當 endpoint 工廠。例如，FileComponent 由 URI 中的檔案引用，並建立 FileEndpoints，endpoint 可能是 Camel 中更基本的概念。
+
+## ENDPOINT(端點)
+
+endpoint 是 Camel 抽象，它對通道的末端進行建模，系統可以透過該通道發送或接收訊息。
+
+![](https://camel.apache.org/manual/_images/images/MessageEndpointSolution.gif)
+
+在 Camel 中，可以使用 URI 設定端點，例如 `file:data/inbox?delay=5000`，並且也可以透過這種方式引用端點。在運作時，Camel 會根據 URI 表示法尋找端點。下圖顯示了其工作原理。
+
+![](https://camel.apache.org/manual/_images/images/endpoint-uri-syntax.png)
+
+Scheme (1) 表示哪個 Camel 元件(範例是 file)處理該類型的端點。在這種情況下，檔案的方案選擇 `FileComponent`。然後，`FileComponent` 將充當工廠，根據 URI 的其餘部分建立 `FileEndpoint`。上下文路徑(Context path) data/inbox (2) 告訴 `FileComponent` 起始資料夾是 `data/inbox`。選項(Option)，delay=5000 (3) 表示應以 5 秒的間隔輪詢檔案。
+
+下圖顯示了 endpoint 如何與 exchange、producer 和 consumer 一起工作。
+
+![](https://camel.apache.org/manual/_images/images/endpoint-factory.png)
+
+endpoint  充當工廠，用於創建能夠接收訊息並將訊息發送到特定端點的 producer 和 consumer。
+
+## PRODUCER(生產者)
+生產者是 Camel 抽象，指的是能夠向 endpoint 發送訊息的實體。當訊息傳送到 endpoint 時，生產者會處理取得與該特定端點相容的訊息資料的細節。
+
+## CONSUMER(消費者)
+
+- 消費者是接收來自外部系統產生的訊息的服務。它會將這些訊息封裝成 exchange(交換)，然後傳送到 Camel 進行處理。消費者是 Camel 路由中交換的來源，為了創建一個新的交換，消費者會使用包含要消耗的有效載荷 (payload) 的端點 (endpoint)。
+- 處理器用於啟動 Camel 路由引擎對交換進行路由。它會處理交換中的消息，並可以根據需要修改訊息內容或將訊息路由到其他處理器。
+
+Camel 有兩種消費者：event-driven consumers 和 polling consumers。這些消費者之間的差異很重要，因為有助於解決不同的問題。
+
+### EVENT DRIVEN CONSUMER
+
+event-driven consumer，如下圖:
+
+![](https://camel.apache.org/manual/_images/images/EventDrivenConsumerSolution.gif)
+
+這種消費者主要與客戶端/伺服器架構(client-server architectures) 和 Web 服務相關。在 EIP 領域中它也被稱為*非同步接收器*。事件驅動的使用者會偵聽特定的訊息傳遞通道，例如 TCP/IP port、JMS Queue、Amazon SQS queue、WebSocket 等。然後它等待客戶端向它發送訊息，當訊息到達時，消費者被喚醒並獲取訊息進行處理。
+
+### POLLING CONSUMER / SCHEDULED POLLING CONSUMER
+
+與 event-driven consumer 相比 Polling Consumer 主動從特定來源，例如 FTP 伺服器取得訊息。Polling Consumer 者在 EIP 術語中也稱為*同步接收者*，因為在處理當前訊息之前，它不會輪詢更多訊息。輪詢用戶的常見風格是計劃輪詢使用者，它按計劃的時間間隔進行輪詢，檔案、FTP 和電子郵件元件都使用 Scheduled Polling Consumer。
+
