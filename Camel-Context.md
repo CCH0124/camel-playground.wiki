@@ -96,7 +96,7 @@ Scheme (1) 表示哪個 Camel 元件(範例是 file)處理該類型的端點。�
 
 ![](https://camel.apache.org/manual/_images/images/endpoint-factory.png)
 
-endpoint  充當工廠，用於創建能夠接收訊息並將訊息發送到特定端點的 producer 和 consumer。
+endpoint 充當工廠，用於創建能夠接收訊息並將訊息發送到特定端點的 producer 和 consumer。
 
 ## PRODUCER(生產者)
 生產者是 Camel 抽象，指的是能夠向 endpoint 發送訊息的實體。當訊息傳送到 endpoint 時，生產者會處理取得與該特定端點相容的訊息資料的細節。
@@ -120,3 +120,28 @@ event-driven consumer，如下圖:
 
 與 event-driven consumer 相比 Polling Consumer 主動從特定來源，例如 FTP 伺服器取得訊息。Polling Consumer 者在 EIP 術語中也稱為*同步接收者*，因為在處理當前訊息之前，它不會輪詢更多訊息。輪詢用戶的常見風格是計劃輪詢使用者，它按計劃的時間間隔進行輪詢，檔案、FTP 和電子郵件元件都使用 Scheduled Polling Consumer。
 
+
+## Example
+
+```java
+public class App {
+    public static void main(String[] args) throws Exception {
+        CamelContext context = new DefaultCamelContext();
+        context.addRoutes( 
+            new RouteBuilder() {
+                public void configure() throws Exception {
+                    from("file:data/inbox?noop=true")
+                    .to("file:data/outbox");
+                };
+            }
+           
+        );
+
+        context.start();
+        Thread.sleep(10000);
+        context.stop();
+    }
+}
+```
+
+範例中，首先建立 `CamelContext`，即 Camel 執行期間(runtime)。接著，可以使用 `RouteBuilder` 和 Java DSL 新增路由邏輯(from ... to)。透過使用 DSL，乾淨簡潔讓 Camel 實例化 Component、endpoint、consumer、producer 等。所需要關注的就是路由。然而，在後台 Camel 正在存取 `FileComponent`，並將其用作工廠來創建端點及其生產者，相同的 `FileComponent` 也用於建立消費者端。
