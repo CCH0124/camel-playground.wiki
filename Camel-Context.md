@@ -120,6 +120,7 @@ event-driven consumer，如下圖:
 
 與 event-driven consumer 相比 Polling Consumer 主動從特定來源，例如 FTP 伺服器取得訊息。Polling Consumer 者在 EIP 術語中也稱為*同步接收者*，因為在處理當前訊息之前，它不會輪詢更多訊息。輪詢用戶的常見風格是計劃輪詢使用者，它按計劃的時間間隔進行輪詢，檔案、FTP 和電子郵件元件都使用 Scheduled Polling Consumer。
 
+![](https://camel.apache.org/components/4.14.x/eips/_images/eip/PollingConsumerSolution.gif)
 
 ## Example
 
